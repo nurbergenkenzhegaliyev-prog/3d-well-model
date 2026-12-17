@@ -1,0 +1,6 @@
+node_modules
+.node
+node-v*-win-x64.zip
+dist
+*.log
+.vite

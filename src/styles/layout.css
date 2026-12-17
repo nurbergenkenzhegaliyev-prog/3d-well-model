@@ -1,0 +1,239 @@
+/* ---------- App shell ---------- */
+
+.app {
+  display: grid;
+  grid-template-rows: var(--header-height) 1fr;
+  height: 100%;
+}
+
+.app-body {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) 1fr var(--panel-width);
+  min-height: 0;
+}
+
+/* ---------- Header ---------- */
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 0 16px;
+  background: var(--color-panel);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header__title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.header__field {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding-left: 24px;
+  border-left: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+}
+
+.header__field-name {
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.header__spacer {
+  flex: 1;
+}
+
+/* ---------- Segmented toggle (Surface / Subsurface) ---------- */
+
+.segmented {
+  display: inline-flex;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.segmented__option {
+  padding: 5px 14px;
+  background: transparent;
+  border: none;
+  color: var(--color-text-muted);
+}
+
+.segmented__option + .segmented__option {
+  border-left: 1px solid var(--color-border);
+}
+
+.segmented__option:hover {
+  color: var(--color-text);
+  background: var(--color-panel-raised);
+}
+
+.segmented__option[aria-pressed='true'] {
+  color: var(--color-accent);
+  background: var(--color-accent-dim);
+}
+
+/* ---------- Side panels (shared) ---------- */
+
+.side-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--color-panel);
+  overflow-y: auto;
+}
+
+.side-panel--left {
+  border-right: 1px solid var(--color-border);
+}
+
+.side-panel--right {
+  border-left: 1px solid var(--color-border);
+}
+
+.side-panel__header {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.side-panel__empty {
+  padding: 16px 14px;
+  color: var(--color-text-muted);
+}
+
+/* ---------- Sidebar object tree ---------- */
+
+.tree-section {
+  padding: 6px 0;
+}
+
+.tree-section__title {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 14px;
+  font-weight: 600;
+}
+
+.tree-section__count {
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+
+.tree-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tree-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 14px 6px 26px;
+  background: transparent;
+  border: none;
+  border-left: 2px solid transparent;
+  text-align: left;
+}
+
+.tree-item:hover {
+  background: var(--color-panel-raised);
+}
+
+.tree-item--selected {
+  background: var(--color-accent-dim);
+  border-left-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.tree-item__meta {
+  margin-left: auto;
+  color: var(--color-text-muted);
+  font-size: 11px;
+}
+
+/* ---------- Status indicator ---------- */
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--color-text-muted);
+}
+
+.status-dot--active {
+  background: var(--color-success);
+}
+
+.status-dot--drilling {
+  background: var(--color-warning);
+}
+
+.status-dot--shut-in {
+  background: var(--color-danger);
+}
+
+/* ---------- Object panel ---------- */
+
+.object-panel__title {
+  margin: 0;
+  padding: 14px 14px 2px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.object-panel__subtitle {
+  padding: 0 14px 12px;
+  color: var(--color-text-muted);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.property-group {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.property-group__title {
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.property-list {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  margin: 0;
+}
+
+.property-list dt {
+  color: var(--color-text-muted);
+}
+
+.property-list dd {
+  margin: 0;
+  text-align: right;
+  font-family: var(--font-mono);
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-sans);
+}
