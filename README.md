@@ -2,6 +2,8 @@
 
 The first prototype of a web app that shows an oilfield in 3D: one page, one interactive 3D scene and one vertical well (Well-001, TD 2000 m).
 
+> 📘 **Инструкция на русском: установка, первый запуск, работа на нескольких машинах → [SETUP.md](SETUP.md)**
+
 ## Requirements
 
 - Node.js 20.19+ or 22.12+ (required by Vite 7)
